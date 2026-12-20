@@ -1,5 +1,23 @@
 [
   {
+    "id": "valor",
+    "title": "Valor: What if your phone had eyes?",
+    "dek": "The only phone I know of that runs a continuous streaming vision model in real time, fully offline. It's from 2019.",
+    "date": "December 2026",
+    "readTime": "9 min",
+    "tags": [
+      "Edge AI",
+      "On-device inference",
+      "Video models"
+    ],
+    "kind": "Project note",
+    "domain": [
+      "Edge AI",
+      "On-device inference",
+      "Video models"
+    ]
+  },
+  {
     "id": "val-local-companion",
     "title": "Val: the robot already in your drawer",
     "dek": "A seven-year-old Android phone turned into an offline robot by using every sensor, three local models, and no cloud.",
