@@ -12,11 +12,12 @@ const FALLBACK_DATA = {
   profile: {
     name: "Haardhik Ratnakar Kunder",
     meta: "kunderhaardhik@gmail.com · Dresden, Germany",
-    tagline: "I build AI systems, chase strange questions and pretend that was the plan.",
-    intro: "My interests sit around LLM architecture and agents, AI in medicine and autodiscovery, the idea of systems that can run a research loop on their own. I'm slowly steering toward robotics, especially how LLMs fit into it. Electronics keeps moving higher on my list, too.",
-    intro2: "A project close to me is Spending Rail, a banking layer for autonomous agents picked for Phase 2 of the TinyFish Accelerator, backed by Mango Capital with access to a 2 million dollar seed pool.",
-    intro3: "Now I'm also building Valor, a local AI companion on an old phone. A future goal is to let the agents on the phone communicate in latent space instead of natural language, reducing the tokens spent on coordination.",
+    tagline: "I build AI systems, chase strange ideas and pretend that was the plan.",
+    intro: "My interests are a little all over the place, from artificial life to LLM architectures, agents, biomedical simulation and robotics. I particularly like taking ideas from one field and applying them to another. I enjoy being somewhere between research and product, figuring out where things might actually be useful. Electronics and hardware keep moving higher on my list.",
+    intro2: "Right now, I'm building Valor, an offline AI companion that lives in your phone. While everyone is building robots, I'm more interested in a piece of hardware almost every household already has, an old smartphone lying in a drawer. Valor can see, listen, talk and control your phone, all offline. I want to give old phones a second life and make AI a little more fun in the process.",
+    intro3: "I'm also exploring agent-to-agent communication in latent space rather than natural language, with the goal of reducing token usage without sacrificing accuracy. On the robotics side, I closely follow developments in vision-language-action models, world action models and agent-based robotic systems.",
     intro4: "I also spend an unreasonable amount of time on AI Twitter, YouTube talks, newsletters, and paper threads, mostly because I want to know what is changing and understand as much of it as I can.",
+    intro5: "Another project close to me is Spending Rail, a banking layer for autonomous agents selected for Phase 2 of the TinyFish Accelerator, backed by Mango Capital with access to a $2 million seed pool.",
     interests: "Lately I care more about making models think well than making them bigger. My thesis, Arthantar, was built around that idea: smaller language models can beat larger ones on hard translation when the framework gives them coreference, gender, and graph context first. My newer work looks at agents coordinating through hidden states instead of long text messages, and an earlier paper of mine used topic models to read disaster tweets.",
     interests2: "When the research loop gets too loud, I usually end up sketching, revisiting a Beyblade idea, or watching a dense talk that sends me back into my notes. The serious and non-serious parts are not fully separate; both are me trying to understand why a system behaves the way it does.",
     hobbies: "Away from the screen, my favourite anime is Steins;Gate and my favourite manga is Oyasumi PunPun. The rest of my downtime goes to drawing, small mechanical obsessions, and keeping an eye on where AI is headed next.",
@@ -52,26 +53,19 @@ const FALLBACK_DATA = {
     { id: "sign-language", title: "Emotion-Aware Indian Sign Language Recognition: A Multimodal Approach", venue: "Educational Administration: Theory and Practice", year: "2024", blurb: "A real time system that reads sign and emotion at once, with a CNN at 79.22% for emotion and an LSTM at 98.12% for gestures, plus Google text to speech output across 5 Indian languages.", tags: ["Computer vision", "CNN", "LSTM"], link: "https://doi.org/10.53555/kuey.v30i6.7043" }
   ],
   experience: [
+    { id: "schubert", role: "Robotics Intern", org: "Gerhard Schubert GmbH Verpackungsmaschinen", date: "2026", blurb: "Dresden, Germany (on-site)\nPrototyped vision-language-action systems in Isaac Sim and MuJoCo.\nStudied VLAMs, WAMs and agent-based models for robot control." },
     { id: "snackz", role: "AI Engineering (Working Student)", org: "Snackz", date: "2026", blurb: "Berlin, Germany (remote)\nBuild research agents and multimodal workflows on Gemini Flash.\nUse A/B testing to cut costs 20-70% and speed up processing 3x." },
-    { id: "concetto", role: "Web Development Intern", org: "Concetto Media", date: "2023", blurb: "Built a full stack site end to end for an institution serving 15,000+ students, and improved SEO to lift organic traffic by 40%." }
   ],
-  skills: {
-    languages: { label: "Languages", items: ["Python (Advanced)", "C/C++", "JavaScript", "MATLAB"] },
-    ml_ai: { label: "ML and AI", items: ["PyTorch", "TensorFlow", "LLMs (Advanced)", "GNNs", "OpenCV", "LangChain", "Google ADK"] },
-    web: { label: "Web and Data", items: ["ReactJS", "Node.js", "Flask", "Three.js", "Tailwind CSS", "MongoDB", "MySQL", "Selenium"] },
-    tools: { label: "Tools", items: ["Docker", "AWS", "Git", "Kubernetes", "Codex", "Claude Code"] },
-    spoken: { label: "Spoken", items: ["English (C1)", "German (A1)"] }
-  },
   articles: [
-    { id: "valor", title: "Valor: What if your phone had eyes?", dek: "The only phone I know of that runs a continuous streaming vision model in real time, fully offline. It's from 2019.", date: "December 2026", readTime: "9 min", tags: ["Edge AI","On-device inference","Video models"], kind: "Project note", domain: ["Edge AI","On-device inference","Video models"] },
+    { id: "valor", title: "Valor: What if your phone had eyes?", dek: "The only phone I know of that runs a streaming vision-language model continuously on its CPU.", date: "December 2026", readTime: "9 min", tags: ["Edge AI","On-device inference","Video models"], kind: "Project note", domain: ["Edge AI","On-device inference","Video models"] },
     { id: "val-local-companion", title: "Val: the robot already in your drawer", dek: "A seven-year-old Android phone turned into an offline robot by using every sensor, three local models, and no cloud.", date: "October 2026", readTime: "4 min", tags: ["Edge AI", "Local LLMs", "Human-computer interaction"], kind: "Project note", domain: ["Edge AI", "Local LLMs", "Human-computer interaction"] },
-    { id: "latent-coordination", title: "Latent versus text coordination for code executing agents", dek: "Can analysis agents coordinate by sharing hidden states instead of talking in text? Mostly yes, until the chain gets long.", date: "Jun 2026", readTime: "6 min", tags: ["Agents", "LLMs"], kind: "Research note", note: "An early research note with a working prototype. Still taking shape.", domain: ["Multi agent systems", "Latent communication", "Closed loop discovery"] },
-    { id: "imprint", title: "Exogenous Sensorimotor Imprint", dek: "A third question to sit beside empowerment and homeostasis: how much of an agent's future is being written by sources it cannot steer?", date: "Jun 2026", readTime: "10 min", tags: ["Agency", "Information theory"], kind: "Research note", note: "An early theoretical note. Not fully formalized yet, and openly so.", domain: ["Empowerment", "Homeostasis", "Intrinsic motivation"] },
-    { id: "right-under-contact", title: "Speculative Decoding for Contact-Aware Robotics", dek: "Judging a vision and touch reconstruction by how it behaves under a grasp, not by how closely it matches the average shape.", date: "May 2026", readTime: "6 min", tags: ["Robotics", "3D", "Touch"], kind: "Research note", note: "An early research note, still taking shape.", domain: ["Vision and touch", "3D reconstruction", "Speculative decoding"] },
+    { id: "latent-coordination", title: "Latent versus text coordination for code executing agents", dek: "Can analysis agents coordinate by sharing hidden states instead of talking in text? Mostly yes, until the chain gets long.", date: "Jun 2026", readTime: "6 min", tags: ["Agents", "LLMs"], kind: "Research note", domain: ["Multi agent systems", "Latent communication", "Closed loop discovery"] },
+    { id: "imprint", title: "Exogenous Sensorimotor Imprint", dek: "A third question to sit beside empowerment and homeostasis: how much of an agent's future is being written by sources it cannot steer?", date: "Jun 2026", readTime: "10 min", tags: ["Agency", "Information theory"], kind: "Research note", domain: ["Empowerment", "Homeostasis", "Intrinsic motivation"] },
+    { id: "right-under-contact", title: "Speculative Decoding for Contact-Aware Robotics", dek: "Judging a vision and touch reconstruction by how it behaves under a grasp, not by how closely it matches the average shape.", date: "May 2026", readTime: "6 min", tags: ["Robotics", "3D", "Touch"], kind: "Research note", domain: ["Vision and touch", "3D reconstruction", "Speculative decoding"] },
     { id: "alvalta", title: "Alvalta: Art Project", dek: "Three equations meeting in a dark square.", date: "July 2026", readTime: "2 min", tags: ["Generative art", "Artificial life"], kind: "Project note", domain: ["Generative art", "Artificial life"] },
-    { id: "mood-tokens", title: "Music for language models: mood tokens for hidden computation", dek: "Training a small family of control tokens that steer not how much a model thinks, but how it thinks.", date: "May 2026", readTime: "7 min", tags: ["LLMs", "Interpretability"], kind: "Research note", note: "An early research note, still taking shape.", domain: ["Pause tokens", "Activation steering", "Neuromodulation"] },
-    { id: "medfiber", title: "MedFiber: replicating fibres to train better models", dek: "Generating synthetic 3D fibre volumes with exact labels, so a segmenter can learn from data no one had to label by hand.", date: "2025", readTime: "3 min", tags: ["3D vision", "Synthetic data"], kind: "Project note", note: "Notes on an ongoing project.", domain: ["Synthetic data", "3D segmentation", "Biomedical imaging"] },
-    { id: "arthantar", title: "Arthantar: better translation without bigger models", dek: "My bachelor thesis asked whether a smaller translation model could beat larger ones without retraining by surrounding it with the right framework.", date: "2025", readTime: "5 min", tags: ["Translation", "Knowledge graphs"], kind: "Project note", note: "Notes on my bachelor thesis.", domain: ["Knowledge graphs", "Coreference resolution"] }
+    { id: "mood-tokens", title: "Music for language models: mood tokens for hidden computation", dek: "Training a small family of control tokens that steer not how much a model thinks, but how it thinks.", date: "May 2026", readTime: "7 min", tags: ["LLMs", "Interpretability"], kind: "Research note", domain: ["Pause tokens", "Activation steering", "Neuromodulation"] },
+    { id: "medfiber", title: "MedFiber: replicating fibres to train better models", dek: "Generating synthetic 3D fibre volumes with exact labels, so a segmenter can learn from data no one had to label by hand.", date: "2025", readTime: "3 min", tags: ["3D vision", "Synthetic data"], kind: "Project note", domain: ["Synthetic data", "3D segmentation", "Biomedical imaging"] },
+    { id: "arthantar", title: "Arthantar: better translation without bigger models", dek: "My bachelor thesis asked whether a smaller translation model could beat larger ones without retraining by surrounding it with the right framework.", date: "2025", readTime: "5 min", tags: ["Translation", "Knowledge graphs"], kind: "Project note", domain: ["Knowledge graphs", "Coreference resolution"] }
   ]
 };
 
@@ -82,7 +76,6 @@ const DATA_FILES = {
   research: "data/research.json",
   publications: "data/publications.json",
   experience: "data/experience.json",
-  skills: "data/skills.json",
   articles: "data/articles.json"
 };
 
@@ -157,7 +150,10 @@ async function renderRoute() {
   await preloadImages(getRouteImageSources(parsed));
   if (token !== renderToken) return;
 
+  removeMap?.();
+  removeMap = null;
   content.innerHTML = `<div class="view">${html}</div>`;
+  updatePhotoClips();
   updateActiveNav(state.route);
 
   if (state.route === "blog" && state.articleId) {
@@ -248,10 +244,33 @@ function updateActiveNav(route) {
   });
 }
 
+// Desktop photos sit above the canvas, but must stop below the sticky navigation.
+function updatePhotoClips() {
+  const photos = content.querySelectorAll(".cut, .archive-figure, .post-figure");
+  if (!photos.length) return;
+  const bottom = document.querySelector(".masthead").getBoundingClientRect().bottom;
+  const clips = Array.from(photos, photo => {
+    const rect = photo.getBoundingClientRect();
+    return rect.top < bottom ? `inset(${Math.min(100, 100 * (bottom - rect.top) / rect.height)}% 0 0)` : "";
+  });
+  photos.forEach((photo, i) => { photo.style.clipPath = clips[i]; });
+}
+window.addEventListener("scroll", updatePhotoClips, { passive: true });
+window.addEventListener("resize", updatePhotoClips);
+content.addEventListener("load", updatePhotoClips, true);
+
 /* -------------------------------- Home -------------------------------- */
 
+function linkedPhrase(text, phrase, href) {
+  if (!href) return escapeHtml(text);
+  const external = href.startsWith("https://") ? ' target="_blank" rel="noopener noreferrer"' : "";
+  const outline = '<svg aria-hidden="true"><rect x="1" y="1" rx="6" /></svg>';
+  return escapeHtml(text).replace(phrase, `<a class="ink-link" href="${escapeAttribute(href)}"${external}>${phrase}${outline}</a>`);
+}
+
 function renderHome() {
-  const { profile, education, skills } = state.data;
+  const { profile, education, experience } = state.data;
+  const spendingRail = state.data.projects.find(project => project.id === "spending-rail");
 
   const figure = (photo, side) => `
     <figure class="cut cut--${side}">
@@ -264,7 +283,14 @@ function renderHome() {
       <span class="row-when">${escapeHtml(e.period)}</span>
       <span class="row-main"><strong>${escapeHtml(e.institution)}</strong><span>${escapeHtml(e.degree)}</span></span>
     </li>`).join("");
-  const skillRows = renderSkillRows(skills);
+  const experienceRows = (experience || []).map((e) => `
+    <li>
+      <span class="row-when">${escapeHtml(e.date)}</span>
+      <span class="row-main">
+        <strong>${escapeHtml(e.role)}, ${escapeHtml(e.org)}</strong>
+        <span>${e.blurb.split("\n").map(escapeHtml).join("<br>")}</span>
+      </span>
+    </li>`).join("");
   const archiveHtml = shouldRenderArchive() ? `
       <section class="block archive">
         <p class="label">Archive</p>
@@ -279,10 +305,11 @@ function renderHome() {
 
       <div class="prose">
         ${figure(PHOTOS.homeTop, "right")}
-        <p>${escapeHtml(profile.intro)}</p>
-        <p>${escapeHtml(profile.intro2)}</p>
-        <p>${escapeHtml(profile.intro3)}</p>
+        <p>${linkedPhrase(profile.intro, "biomedical simulation", "#blog/medfiber")}</p>
+        <p>${linkedPhrase(profile.intro2, "Valor", "#blog/valor")}</p>
+        <p>${linkedPhrase(profile.intro3, "latent space", "#blog/latent-coordination")}</p>
         <p>${escapeHtml(profile.intro4)}</p>
+        <p>${linkedPhrase(profile.intro5, "Spending Rail", spendingRail?.link)}</p>
       </div>
 
       <section class="block education-block">
@@ -292,15 +319,15 @@ function renderHome() {
 
       <div class="prose prose--after">
         ${figure(PHOTOS.homeLower, "left")}
-        <p>${escapeHtml(profile.interests)}</p>
+        <p>${linkedPhrase(profile.interests, "Arthantar", "#blog/arthantar")}</p>
         <p>${escapeHtml(profile.interests2)}</p>
         <p class="muted">${escapeHtml(profile.hobbies)}</p>
       </div>
 
-      ${skillRows ? `
-      <section class="block stack-block">
-        <p class="label">Stack</p>
-        <ul class="rows">${skillRows}</ul>
+      ${experienceRows ? `
+      <section class="block experience-block">
+        <p class="label">Experience</p>
+        <ul class="rows">${experienceRows}</ul>
       </section>` : ""}
 
       ${archiveHtml}
@@ -355,20 +382,15 @@ function renderArticle(articleId) {
       </article>`;
   }
 
-  const meta = [article.kind, article.date, article.readTime].filter(Boolean).map(escapeHtml).join(" · ");
-  const domain = Array.isArray(article.domain) ? article.domain : [];
-  const domainHtml = domain.length
-    ? `<div class="post-domain"><span class="post-domain__label">Domain</span><ul class="post-domain__tags">${domain.map((t) => `<li class="tag">${escapeHtml(t)}</li>`).join("")}</ul></div>`
-    : "";
+  const domains = article.domain || article.tags || [];
 
   return `
     <article class="post">
-      <a class="back" href="#blog">Back to writing</a>
-      <p class="label">${meta}</p>
       <h1 class="post-headline">${escapeHtml(article.title)}</h1>
+      <p class="reading-meta">${escapeHtml(article.date)}</p>
       ${article.dek ? `<p class="post-dek-lead">${escapeHtml(article.dek)}</p>` : ""}
-      ${article.note ? `<p class="post-note">${escapeHtml(article.note)}</p>` : ""}
-      ${domainHtml}
+      ${domains.length ? `<div class="post-domain"><span class="post-domain__label">Domain:</span>
+        <ul class="post-domain__tags">${domains.map(t => `<li class="tag">${escapeHtml(t)}</li>`).join("")}</ul></div>` : ""}
       <div class="post-body" id="post-body"><p class="post-loading">Loading…</p></div>
     </article>
   `;
@@ -393,10 +415,100 @@ async function hydrateArticle(article) {
     wrapTables(el);
     typesetMath(el);
     externalizeLinks(el);
+    if (el.isConnected) removeMap = attachReadingMap(el);
   } catch (error) {
     el.innerHTML = `<p class="post-loading">Could not load this post.</p>`;
     console.info("Post load failed.", error);
   }
+}
+
+let removeMap;
+function attachReadingMap(body) {
+  const map = document.createElement("canvas");
+  map.className = "reading-map";
+  map.tabIndex = 0;
+  map.setAttribute("role", "slider");
+  map.setAttribute("aria-label", "Article position");
+  map.setAttribute("aria-orientation", "vertical");
+  body.after(map);
+  const ctx = map.getContext("2d");
+  const header = document.querySelector(".masthead");
+  let rows = [], frame, height, start, extent;
+
+  function measure() {
+    if (!map.clientWidth) return;
+    const box = body.getBoundingClientRect();
+    start = box.top + scrollY;
+    const scale = map.getBoundingClientRect().width / map.clientWidth;
+    map.style.top = `${(innerHeight + Math.min(start, innerHeight * 0.32)) / (2 * scale)}px`;
+    extent = box.height;
+    height = Math.min(innerHeight * 0.53 / scale, 460, Math.max(140, extent / (6 * scale)));
+    map.style.height = height + "px";
+    map.width = map.clientWidth * 2;
+    map.height = height * 2;
+    ctx.scale(2, 2);
+    // Merge inline fragments into lines, sampling dense posts into pixel bands.
+    const bands = new Map();
+    const range = document.createRange();
+    for (const block of body.children) {
+      range.selectNodeContents(block);
+      const rects = block.matches("p,h2,h3,ul,ol,blockquote")
+        ? range.getClientRects() : [block.getBoundingClientRect()];
+      for (const r of rects) {
+        if (!r.width || !r.height || r.height > 55) continue;
+        const y = Math.round((r.top - box.top) * (height - 3) / extent / 3) * 3;
+        const width = Math.min(48, (r.right - box.left) * 48 / box.width);
+        bands.set(y, Math.max(width, bands.get(y) || 0));
+      }
+    }
+    rows = [...bands];
+    paint();
+  }
+  function paint() {
+    if (!map.clientWidth) return;
+    const top = scrollY + header.getBoundingClientRect().height;
+    const bottom = scrollY + innerHeight;
+    ctx.clearRect(0, 0, map.clientWidth, height);
+    for (const [y, width] of rows) {
+      const pos = start + y / height * extent;
+      ctx.fillStyle = pos >= top && pos <= bottom ? "#000" : "rgba(0,0,0,.38)";
+      ctx.fillRect(6, y, width, 1.6);
+    }
+    map.setAttribute("aria-valuenow", Math.round(scrollY * 100 / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+  }
+  function scroll() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(paint);
+  }
+  function seek(e) {
+    const rect = map.getBoundingClientRect();
+    const fraction = (e.clientY - rect.top) / rect.height;
+    window.scrollTo({top: start + extent * fraction - innerHeight / 2, behavior: "instant"});
+  }
+  map.onpointerdown = e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    map.setPointerCapture(e.pointerId);
+    seek(e);
+  };
+  map.onpointermove = e => { if (map.hasPointerCapture(e.pointerId)) seek(e); };
+  map.onkeydown = e => {
+    const delta = {ArrowUp: -120, ArrowDown: 120, Home: -Infinity, End: Infinity}[e.key];
+    if (delta === undefined) return;
+    e.preventDefault();
+    scrollTo(0, Math.max(0, Math.min(document.documentElement.scrollHeight, scrollY + delta)));
+  };
+  const observer = new ResizeObserver(measure);
+  observer.observe(body);
+  observer.observe(header);
+  window.addEventListener("resize", measure);
+  window.addEventListener("scroll", scroll);
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    window.removeEventListener("resize", measure);
+    window.removeEventListener("scroll", scroll);
+  };
 }
 
 // Markdown to HTML, shielding math from the markdown parser first.
@@ -450,7 +562,7 @@ function wrapTables(el) {
 /* ------------------------------ Projects ------------------------------ */
 
 function renderProjects() {
-  const { projects, research, publications, experience } = state.data;
+  const { projects, research, publications } = state.data;
 
   return `
     <section class="work">
@@ -462,8 +574,7 @@ function renderProjects() {
 
       ${workGroup("", projects, (p) => itemRow(p.date, p.title, p.blurb, p.stack, p.link, p.link?.startsWith("https://www.linkedin.com/") ? "LinkedIn" : p.link?.includes("x.com") ? "Link" : "GitHub"))}
       ${workGroup("Research", research, (p) => itemRow(p.date, p.title, p.blurb, p.stack, p.link, "GitHub"))}
-      ${workGroup("Published", publications, (p) => itemRow(`${p.venue} · ${p.year}`, p.title, p.blurb, p.tags, p.link, "Read"))}
-      ${workGroup("Experience", experience, (e) => itemRow(e.date, `${e.role}, ${e.org}`, e.blurb, null, null, null))}
+      ${workGroup("Published", publications, (p) => itemRow(p.year, p.title, p.blurb, p.tags, p.link, "Read", p.venue))}
     </section>
   `;
 }
@@ -477,7 +588,7 @@ function workGroup(label, items, renderItem) {
     </section>`;
 }
 
-function itemRow(when, title, blurb, tags, link, linkLabel) {
+function itemRow(when, title, blurb, tags, link, linkLabel, venue) {
   const head = link
     ? `<a class="item-title" href="${escapeAttribute(link)}" target="_blank" rel="noreferrer">${escapeHtml(title)}<span class="item-go">${escapeHtml(linkLabel || "Link")}</span></a>`
     : `<span class="item-title">${escapeHtml(title)}</span>`;
@@ -489,18 +600,11 @@ function itemRow(when, title, blurb, tags, link, linkLabel) {
       <span class="item-when">${escapeHtml(when || "")}</span>
       <div class="item-main">
         ${head}
+        ${venue ? `<div class="venue">${escapeHtml(venue)}</div>` : ""}
         <p>${String(blurb ?? "").split("\n").map(escapeHtml).join("<br>")}</p>
         ${tagHtml}
       </div>
     </li>`;
-}
-
-function renderSkillRows(skills) {
-  return Object.values(skills || {}).map((g) => `
-    <li>
-      <span class="row-when">${escapeHtml(g.label)}</span>
-      <span class="row-main"><span>${g.items.map(escapeHtml).join(", ")}</span></span>
-    </li>`).join("");
 }
 
 /* ------------------------------ Contact ------------------------------- */

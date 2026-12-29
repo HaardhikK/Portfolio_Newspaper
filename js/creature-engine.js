@@ -3,9 +3,8 @@ import { BodyField, DEFORM_BANDS, smoothstep } from '../assets/vendor/alvalta/bo
 import envelopes from '../assets/vendor/alvalta/envelopes.js';
 import { createFrameClock } from './creature-clock.js';
 
-export function createCreatureEngine(canvas, settings, headerCanvas = null) {
-  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
-  const headerCtx = headerCanvas?.getContext('2d', { alpha: true, desynchronized: true });
+export function createCreatureEngine(canvas, settings) {
+  const ctx = canvas.getContext('2d', { alpha: true });
   const reducedMotion = { matches: settings.reducedMotion };
   const mobileLayout = { matches: settings.mobile };
   let hidden = false;
@@ -76,13 +75,6 @@ export function createCreatureEngine(canvas, settings, headerCanvas = null) {
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (headerCanvas) {
-      const headerWidth = Math.round(next.headerWidth * ratio);
-      const headerHeight = Math.round(next.headerHeight * ratio);
-      if (headerCanvas.width !== headerWidth) headerCanvas.width = headerWidth;
-      if (headerCanvas.height !== headerHeight) headerCanvas.height = headerHeight;
-      headerCtx.setTransform(ratio, 0, 0, ratio, -next.headerLeft * ratio, 0);
-    }
     paperLeft = next.paperLeft;
     paperRight = next.paperRight;
     for (const swimmer of swimmers) {
@@ -158,8 +150,15 @@ export function createCreatureEngine(canvas, settings, headerCanvas = null) {
   }
 
   function pigment(color) {
+    if (mobileLayout.matches) return color;
     const ink = 'rgba(55, 55, 51, 0.62)';
-    const gradient = ctx.createLinearGradient(0, 0, width, 0);
+    // A single color field blends both the side margins and header.
+    const tile = typeof OffscreenCanvas === 'function'
+      ? new OffscreenCanvas(1, 1) : document.createElement('canvas');
+    tile.width = Math.ceil(width / 4) + 1;
+    tile.height = Math.ceil(height / 4) + 1;
+    const brush = tile.getContext('2d');
+    const gradient = brush.createLinearGradient(0, 0, width / 4, 0);
     const edge = Math.min(70, (paperRight - paperLeft) / 6);
     const left = Math.max(0, paperLeft - edge);
     const right = Math.min(width, paperRight + edge);
@@ -169,7 +168,17 @@ export function createCreatureEngine(canvas, settings, headerCanvas = null) {
     gradient.addColorStop(Math.max(paperLeft + edge, paperRight - edge) / width, ink);
     gradient.addColorStop(right / width, paperRight < width ? color : ink);
     gradient.addColorStop(1, paperRight < width ? color : ink);
-    return gradient;
+    brush.fillStyle = gradient;
+    brush.fillRect(0, 0, tile.width, tile.height);
+    const fade = brush.createLinearGradient(0, (settings.headerHeight - edge) / 4,
+      0, (settings.headerHeight + edge) / 4);
+    fade.addColorStop(0, color);
+    fade.addColorStop(1, color.replace('rgb(', 'rgba(').replace(')', ', 0)'));
+    brush.fillStyle = fade;
+    brush.fillRect(0, 0, tile.width, tile.height);
+    const pattern = ctx.createPattern(tile, 'no-repeat');
+    pattern.setTransform(new DOMMatrix().scale(4));
+    return pattern;
   }
 
   function bodyWave(swimmer, u, radius) {
@@ -181,18 +190,9 @@ export function createCreatureEngine(canvas, settings, headerCanvas = null) {
       * Math.sin(Math.PI * 2 * (u / anatomy.wavelength - elapsed * anatomy.waveRate * 1.6));
   }
 
-  function paintHeader(paths, palette) {
-    if (!headerCtx) return;
-    for (let band = 0; band < paths.length; band++) {
-      headerCtx.fillStyle = palette[band];
-      headerCtx.fill(paths[band]);
-    }
-  }
-
   function draw() {
     const started = performance.now();
     ctx.clearRect(0, 0, width, height);
-    headerCtx?.clearRect(settings.headerLeft, 0, settings.headerWidth, settings.headerHeight);
     const scale = Math.min(width, height) * (width < 720 ? 0.8 : 0.88);
     const stride = 1;
     for (const swimmer of swimmers) {
@@ -248,7 +248,6 @@ export function createCreatureEngine(canvas, settings, headerCanvas = null) {
         ctx.fillStyle = mobileLayout.matches ? swimmer.palette[band] : swimmer.brushes[band];
         ctx.fill(paths[band]);
       }
-      paintHeader(paths, swimmer.palette);
     }
     const duration = performance.now() - started;
     metrics.frames++;

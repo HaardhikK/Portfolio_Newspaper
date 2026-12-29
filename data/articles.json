@@ -2,7 +2,7 @@
   {
     "id": "valor",
     "title": "Valor: What if your phone had eyes?",
-    "dek": "The only phone I know of that runs a continuous streaming vision model in real time, fully offline. It's from 2019.",
+    "dek": "The only phone I know of that runs a streaming vision-language model continuously on its CPU.",
     "date": "December 2026",
     "readTime": "9 min",
     "tags": [
@@ -35,7 +35,6 @@
     "readTime": "6 min",
     "tags": ["Agents", "LLMs"],
     "kind": "Project note",
-    "note": "An early research note with a working prototype. Still taking shape.",
     "domain": ["Multi agent systems", "Latent communication", "Closed loop discovery"] 
   },
   {
@@ -46,7 +45,6 @@
     "readTime": "10 min",
     "tags": ["Agency", "Information theory"],
     "kind": "Research note",
-    "note": "An early theoretical note. Not fully formalized yet, and openly so.",
     "domain": ["Empowerment", "Homeostasis", "Intrinsic motivation"]
   },
   {
@@ -57,7 +55,6 @@
     "readTime": "6 min",
     "tags": ["Robotics", "3D", "Touch"],
     "kind": "Research note",
-    "note": "An early research note, still taking shape.",
     "domain":  ["Vision and touch", "3D reconstruction", "Speculative decoding"]
   },
   {
@@ -78,7 +75,6 @@
     "readTime": "7 min",
     "tags": ["LLMs", "Interpretability"],
     "kind": "Research note",
-    "note": "An early research note, still taking shape.",
     "domain":  ["Pause tokens", "Activation steering", "Neuromodulation"]
   },
   {
@@ -89,7 +85,6 @@
     "readTime": "3 min",
     "tags": ["3D vision", "Synthetic data"],
     "kind": "Project note",
-    "note": "Notes on an ongoing project.",
     "domain": ["Synthetic data", "3D segmentation", "Biomedical imaging"]
   },
   {
@@ -100,7 +95,6 @@
     "readTime": "5 min",
     "tags": ["Translation", "Knowledge graphs"],
     "kind": "Project note",
-    "note": "Notes on my bachelor thesis.",
     "domain": ["Knowledge graphs", "Coreference resolution"]
   }
 ]

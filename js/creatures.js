@@ -1,5 +1,4 @@
 let canvas = document.querySelector('#creature-overlay');
-let headerCanvas = document.querySelector('#creature-header-overlay');
 const masthead = document.querySelector('.masthead');
 const mobile = matchMedia('(max-width: 720px), (hover: none) and (pointer: coarse)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,13 +11,10 @@ function settings() {
   const rect = canvas.getBoundingClientRect();
   const paper = document.querySelector('.paper').getBoundingClientRect();
   const header = masthead.getBoundingClientRect();
-  headerCanvas.style.left = `${header.left}px`;
-  headerCanvas.style.width = `${header.width}px`;
-  headerCanvas.style.height = `${header.height}px`;
   return {
     width: rect.width, height: rect.height, pixelRatio: devicePixelRatio || 1,
     paperLeft: paper.left, paperRight: paper.right,
-    headerLeft: header.left, headerWidth: header.width, headerHeight: header.height,
+    headerHeight: header.height,
     mobile: mobile.matches, reducedMotion: reduced.matches,
     lightweight: !worker,
   };
@@ -32,19 +28,17 @@ function visibility() {
 async function start() {
   if (typeof Worker !== 'undefined' && typeof canvas.transferControlToOffscreen === 'function') {
     try {
-      worker = new Worker(new URL('./creature-worker.js?v=mobile-gray-creatures', import.meta.url), { type: 'module' });
+      worker = new Worker(new URL('./creature-worker.js?v=continuous', import.meta.url), { type: 'module' });
       const options = settings();
       const offscreen = canvas.transferControlToOffscreen();
       transferred = true;
-      const headerOffscreen = headerCanvas.transferControlToOffscreen();
       await new Promise((resolve, reject) => {
         const timeout = setTimeout(() => reject(new Error('Creature worker did not start')), 8000);
         worker.onmessage = ({ data }) => {
           if (data.type === 'ready') { clearTimeout(timeout); resolve(); }
         };
         worker.onerror = event => { event.preventDefault(); clearTimeout(timeout); reject(new Error(event.message || 'Creature worker failed')); };
-        worker.postMessage({ type: 'init', canvas: offscreen, headerCanvas: headerOffscreen, settings: options },
-          [offscreen, headerOffscreen]);
+        worker.postMessage({ type: 'init', canvas: offscreen, settings: options }, [offscreen]);
       });
     } catch (error) {
       worker?.terminate();
@@ -54,16 +48,13 @@ async function start() {
         const replacement = canvas.cloneNode();
         canvas.replaceWith(replacement);
         canvas = replacement;
-        const headerReplacement = headerCanvas.cloneNode();
-        headerCanvas.replaceWith(headerReplacement);
-        headerCanvas = headerReplacement;
       }
       console.info('Using lightweight creature rendering fallback.', error);
     }
   }
   if (!worker) {
-    const { createCreatureEngine } = await import('./creature-engine.js?v=mobile-gray-creatures');
-    fallback = createCreatureEngine(canvas, settings(), headerCanvas);
+    const { createCreatureEngine } = await import('./creature-engine.js?v=continuous');
+    fallback = createCreatureEngine(canvas, settings());
   }
   performance.mark('creatures:ready');
   visibility();
