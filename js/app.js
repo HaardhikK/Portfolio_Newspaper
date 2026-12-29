@@ -616,7 +616,7 @@ function renderContact() {
     ["Email", `mailto:${profile.email}`, profile.email],
     ["GitHub", profile.socials.githubUrl, profile.socials.github],
     ["LinkedIn", profile.socials.linkedinUrl, profile.socials.linkedin],
-    ["Resume", "assets/Haardhik_Kunder.pdf?v=8812c51a", "PDF"]
+    ["CV", "assets/Haardhik_Kunder.pdf?v=980a7712", "PDF"]
   ].map(([k, href, val]) => `
     <a class="contact-row" href="${escapeAttribute(href)}"${href.startsWith("mailto:") ? "" : ' target="_blank" rel="noreferrer"'}>
       <span class="contact-k">${escapeHtml(k)}</span>

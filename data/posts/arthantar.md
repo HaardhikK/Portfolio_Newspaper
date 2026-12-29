@@ -4,7 +4,7 @@ That mattered to me because bigger models are an expensive default answer. They 
 
 The sentence first goes through coreference resolution. FCoref identifies pronouns, links them back to the entities they refer to, and extracts gender where the sentence gives enough evidence. When that step cannot settle the gender or entity information cleanly, an LLM based fallback reads the name, role, and surrounding clues to fill in what the coreference module missed.
 
-<figure class="post-figure">
+<figure class="post-figure flow-diagram">
   <img src="assets/arthantar-architecture.svg" alt="Arthantar pipeline: a source sentence passes through coreference resolution, an LLM fallback when needed, knowledge graph generation, and translation with graph metadata.">
   <figcaption>The pipeline. Coreference first, fallback gender inference when needed, then a knowledge graph whose metadata is passed with the original sentence to the translation model.</figcaption>
 </figure>

@@ -5,6 +5,8 @@ body { background: var(--paper); }
 /* Photos are real layers above the artwork, not holes in a scrolling canvas. */
 .view, .view.is-visible { opacity: 1; transform: none; transition: none; }
 .cut, .archive-figure, .post-figure { position: relative; z-index: 26; }
+/* Keep the whole diagram, including its positioned image, below the artwork. */
+.post-figure.flow-diagram { z-index: 0; }
 .cut::before, .archive-figure::before, .post-figure::before {
   content: "";
   position: absolute;
