@@ -29,6 +29,26 @@
 body { font-size: 19px; }
 .paper { background: transparent; padding-block: 30px 100px; }
 .masthead { max-width: none; }
+.home .label, .work .work-heading {
+  font: 700 1.35rem/1.3 "Times New Roman", Times, Georgia, serif;
+  text-transform: none;
+  color: var(--ink);
+}
+.row-when, .item-when, .contact-k {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-transform: none;
+  color: var(--ink);
+}
+.row-when, .item-when {
+  padding-top: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.contact-k { font-weight: 600; }
+@media (min-width: 721px) {
+  .home .rows li { grid-template-columns: 175px minmax(0, 1fr); }
+  .work .item { grid-template-columns: 90px minmax(0, 1fr); }
+}
 /* Keep the viewport canvases in screen coordinates. */
 @media (min-width: 981px) and (pointer: fine) {
   .masthead, .paper { zoom: .8; }
