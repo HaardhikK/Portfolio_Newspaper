@@ -19,6 +19,7 @@
   },
   {
     "id": "val-local-companion",
+    "unlisted": true,
     "title": "Val: the robot already in your drawer",
     "dek": "A seven-year-old Android phone turned into an offline robot by using every sensor, three local models, and no cloud.",
     "date": "October 2026",
@@ -38,16 +39,6 @@
     "domain": ["Multi agent systems", "Latent communication", "Closed loop discovery"] 
   },
   {
-    "id": "imprint",
-    "title": "Exogenous Sensorimotor Imprint",
-    "dek": "A third question to sit beside empowerment and homeostasis: how much of an agent's future is being written by sources it cannot steer?",
-    "date": "May 2026",
-    "readTime": "10 min",
-    "tags": ["Agency", "Information theory"],
-    "kind": "Research note",
-    "domain": ["Empowerment", "Homeostasis", "Intrinsic motivation"]
-  },
-  {
     "id": "right-under-contact",
     "title": "Speculative Decoding for Contact-Aware Robotics",
     "dek": "Judging a vision and touch reconstruction by how it behaves under a grasp, not by how closely it matches the average shape.",
@@ -58,14 +49,14 @@
     "domain":  ["Vision and touch", "3D reconstruction", "Speculative decoding"]
   },
   {
-    "id": "alvalta",
-    "title": "Alvalta: an art project",
-    "dek": "Three equations meeting in a dark square.",
-    "date": "July 2026",
-    "readTime": "2 min",
-    "tags": ["Generative art", "Artificial life"],
+    "id": "medfiber",
+    "title": "MedFiber: replicating fibres to train better models",
+    "dek": "Generating synthetic 3D fibre volumes with exact labels, so a segmenter can learn from data no one had to label by hand.",
+    "date": "May 2026",
+    "readTime": "3 min",
+    "tags": ["3D vision", "Synthetic data"],
     "kind": "Project note",
-    "domain": ["Generative art", "Artificial life"]
+    "domain": ["Synthetic data", "3D segmentation", "Biomedical imaging"]
   },
   {
     "id": "mood-tokens",
@@ -78,14 +69,24 @@
     "domain":  ["Pause tokens", "Activation steering", "Neuromodulation"]
   },
   {
-    "id": "medfiber",
-    "title": "MedFiber: replicating fibres to train better models",
-    "dek": "Generating synthetic 3D fibre volumes with exact labels, so a segmenter can learn from data no one had to label by hand.",
+    "id": "imprint",
+    "title": "Exogenous Sensorimotor Imprint",
+    "dek": "A third question to sit beside empowerment and homeostasis: how much of an agent's future is being written by sources it cannot steer?",
     "date": "May 2026",
-    "readTime": "3 min",
-    "tags": ["3D vision", "Synthetic data"],
+    "readTime": "10 min",
+    "tags": ["Agency", "Information theory"],
+    "kind": "Research note",
+    "domain": ["Empowerment", "Homeostasis", "Intrinsic motivation"]
+  },
+  {
+    "id": "alvalta",
+    "title": "Alvalta: an art project",
+    "dek": "Three equations meeting in a dark square.",
+    "date": "July 2026",
+    "readTime": "2 min",
+    "tags": ["Generative art", "Artificial life"],
     "kind": "Project note",
-    "domain": ["Synthetic data", "3D segmentation", "Biomedical imaging"]
+    "domain": ["Generative art", "Artificial life"]
   },
   {
     "id": "arthantar",

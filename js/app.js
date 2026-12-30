@@ -58,13 +58,13 @@ const FALLBACK_DATA = {
   ],
   articles: [
     { id: "valor", title: "Valor: What if your phone had eyes?", dek: "The only phone I know of that runs a streaming vision-language model continuously on its CPU.", date: "December 2026", readTime: "9 min", tags: ["Edge AI","On-device inference","Video models"], kind: "Project note", domain: ["Edge AI","On-device inference","Video models"] },
-    { id: "val-local-companion", title: "Val: the robot already in your drawer", dek: "A seven-year-old Android phone turned into an offline robot by using every sensor, three local models, and no cloud.", date: "October 2026", readTime: "4 min", tags: ["Edge AI", "Local LLMs", "Human-computer interaction"], kind: "Project note", domain: ["Edge AI", "Local LLMs", "Human-computer interaction"] },
+    { id: "val-local-companion", unlisted: true, title: "Val: the robot already in your drawer", dek: "A seven-year-old Android phone turned into an offline robot by using every sensor, three local models, and no cloud.", date: "October 2026", readTime: "4 min", tags: ["Edge AI", "Local LLMs", "Human-computer interaction"], kind: "Project note", domain: ["Edge AI", "Local LLMs", "Human-computer interaction"] },
     { id: "latent-coordination", title: "Latent versus text coordination for code executing agents", dek: "Can analysis agents coordinate by sharing hidden states instead of talking in text? Mostly yes, until the chain gets long.", date: "Jun 2026", readTime: "6 min", tags: ["Agents", "LLMs"], kind: "Research note", domain: ["Multi agent systems", "Latent communication", "Closed loop discovery"] },
-    { id: "imprint", title: "Exogenous Sensorimotor Imprint", dek: "A third question to sit beside empowerment and homeostasis: how much of an agent's future is being written by sources it cannot steer?", date: "Jun 2026", readTime: "10 min", tags: ["Agency", "Information theory"], kind: "Research note", domain: ["Empowerment", "Homeostasis", "Intrinsic motivation"] },
     { id: "right-under-contact", title: "Speculative Decoding for Contact-Aware Robotics", dek: "Judging a vision and touch reconstruction by how it behaves under a grasp, not by how closely it matches the average shape.", date: "May 2026", readTime: "6 min", tags: ["Robotics", "3D", "Touch"], kind: "Research note", domain: ["Vision and touch", "3D reconstruction", "Speculative decoding"] },
-    { id: "alvalta", title: "Alvalta: Art Project", dek: "Three equations meeting in a dark square.", date: "July 2026", readTime: "2 min", tags: ["Generative art", "Artificial life"], kind: "Project note", domain: ["Generative art", "Artificial life"] },
-    { id: "mood-tokens", title: "Music for language models: mood tokens for hidden computation", dek: "Training a small family of control tokens that steer not how much a model thinks, but how it thinks.", date: "May 2026", readTime: "7 min", tags: ["LLMs", "Interpretability"], kind: "Research note", domain: ["Pause tokens", "Activation steering", "Neuromodulation"] },
     { id: "medfiber", title: "MedFiber: replicating fibres to train better models", dek: "Generating synthetic 3D fibre volumes with exact labels, so a segmenter can learn from data no one had to label by hand.", date: "2025", readTime: "3 min", tags: ["3D vision", "Synthetic data"], kind: "Project note", domain: ["Synthetic data", "3D segmentation", "Biomedical imaging"] },
+    { id: "mood-tokens", title: "Music for language models: mood tokens for hidden computation", dek: "Training a small family of control tokens that steer not how much a model thinks, but how it thinks.", date: "May 2026", readTime: "7 min", tags: ["LLMs", "Interpretability"], kind: "Research note", domain: ["Pause tokens", "Activation steering", "Neuromodulation"] },
+    { id: "imprint", title: "Exogenous Sensorimotor Imprint", dek: "A third question to sit beside empowerment and homeostasis: how much of an agent's future is being written by sources it cannot steer?", date: "Jun 2026", readTime: "10 min", tags: ["Agency", "Information theory"], kind: "Research note", domain: ["Empowerment", "Homeostasis", "Intrinsic motivation"] },
+    { id: "alvalta", title: "Alvalta: Art Project", dek: "Three equations meeting in a dark square.", date: "July 2026", readTime: "2 min", tags: ["Generative art", "Artificial life"], kind: "Project note", domain: ["Generative art", "Artificial life"] },
     { id: "arthantar", title: "Arthantar: better translation without bigger models", dek: "My bachelor thesis asked whether a smaller translation model could beat larger ones without retraining by surrounding it with the right framework.", date: "2025", readTime: "5 min", tags: ["Translation", "Knowledge graphs"], kind: "Project note", domain: ["Knowledge graphs", "Coreference resolution"] }
   ]
 };
@@ -338,7 +338,7 @@ function renderHome() {
 /* -------------------------------- Blog -------------------------------- */
 
 function renderBlog() {
-  const articles = Array.isArray(state.data.articles) ? state.data.articles : [];
+  const articles = Array.isArray(state.data.articles) ? state.data.articles.filter(a => !a.unlisted) : [];
 
   if (!articles.length) {
     return `
